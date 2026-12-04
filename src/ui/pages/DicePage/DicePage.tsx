@@ -1,9 +1,9 @@
 import type { DiceRoll, PlayerId } from '@/domain/duel/dice';
 import type { Participants } from '@/domain/duel/participant';
-import { Avatar } from '@/ui/components/Avatar/Avatar';
-import { Button } from '@/ui/components/Button/Button';
-import { PixelDie } from '@/ui/components/PixelDie/PixelDie';
-import { ScreenHeader } from '@/ui/components/ScreenHeader/ScreenHeader';
+import { Avatar } from '@/shared/ui/Avatar';
+import { Button } from '@/shared/ui/Button';
+import { PixelDie } from '@/shared/ui/PixelDie';
+import { ScreenHeader } from '@/shared/ui/ScreenHeader';
 
 import styles from './DicePage.module.scss';
 

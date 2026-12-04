@@ -1,0 +1,2 @@
+export { Tapochka } from "./Tapochka";
+

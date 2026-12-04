@@ -7,8 +7,8 @@ import eveningIcon from '@/ui/assets/icons/evening-icon.svg';
 import ratingIcon from '@/ui/assets/icons/rating-icon.svg';
 import starIcon from '@/ui/assets/icons/start-icon.svg';
 import { BottomNav } from '@/ui/components/BottomNav/BottomNav';
-import { Separator } from '@/ui/components/Separator/Separator';
-import { Tapochka } from '@/ui/components/Tapochka/Tapochka';
+import { Separator } from '@/shared/ui/Separator';
+import { Tapochka } from '@/shared/ui/Tapochka';
 import { summary } from '@/ui/history/formatHistory';
 
 import styles from './HomePage.module.scss';

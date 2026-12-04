@@ -1,4 +1,4 @@
-import { ScreenStub } from '@/ui/components/ScreenStub/ScreenStub';
+import { ScreenStub } from '@/shared/ui/ScreenStub';
 
 // Заглушки экранов v1.
 export const HomePage = () => <ScreenStub code="02.1" title="Что делаем?" />;
