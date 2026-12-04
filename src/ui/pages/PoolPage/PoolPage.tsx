@@ -4,8 +4,8 @@ import { useNavigate } from 'react-router';
 import { useItemSearch } from '@/app/hooks/useItemSearch';
 import { MAX_POOL, MIN_POOL, usePool } from '@/app/hooks/usePool';
 import type { Item, PoolDraft } from '@/domain/types';
-import { Button } from '@/ui/components/Button/Button';
-import { ScreenHeader } from '@/ui/components/ScreenHeader/ScreenHeader';
+import { Button } from '@/shared/ui/Button';
+import { ScreenHeader } from '@/shared/ui/ScreenHeader';
 
 import styles from './PoolPage.module.scss';
 

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import type { Ranking } from '@/domain/types';
-import { Button } from '@/ui/components/Button/Button';
+import { Button } from '@/shared/ui/Button';
 
 import styles from './ResultPage.module.scss';
 

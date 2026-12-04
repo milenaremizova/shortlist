@@ -1,10 +1,10 @@
 import type { PlayerId } from '@/domain/duel/dice';
 import type { DuelResult } from '@/domain/duel/DuelSession';
 import type { Participants } from '@/domain/duel/participant';
-import { Avatar } from '@/ui/components/Avatar/Avatar';
-import { Button } from '@/ui/components/Button/Button';
-import { ScreenHeader } from '@/ui/components/ScreenHeader/ScreenHeader';
-import { Tapochka } from '@/ui/components/Tapochka/Tapochka';
+import { Avatar } from '@/shared/ui/Avatar';
+import { Button } from '@/shared/ui/Button';
+import { ScreenHeader } from '@/shared/ui/ScreenHeader';
+import { Tapochka } from '@/shared/ui/Tapochka';
 import { plural } from '@/ui/plural';
 
 import styles from './DuelResultPage.module.scss';
