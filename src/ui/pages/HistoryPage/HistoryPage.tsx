@@ -2,8 +2,8 @@ import { Link } from 'react-router';
 
 import { useHistory } from '@/app/hooks/useHistory';
 import { BottomNav } from '@/ui/components/BottomNav/BottomNav';
-import { Separator } from '@/ui/components/Separator/Separator';
-import { Tapochka } from '@/ui/components/Tapochka/Tapochka';
+import { Separator } from '@/shared/ui/Separator';
+import { Tapochka } from '@/shared/ui/Tapochka';
 import {
   dayParts,
   groupByMonth,

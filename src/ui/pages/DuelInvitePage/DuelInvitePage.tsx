@@ -1,6 +1,6 @@
-import { Button } from '@/ui/components/Button/Button';
-import { ScreenHeader } from '@/ui/components/ScreenHeader/ScreenHeader';
-import { Tapochka } from '@/ui/components/Tapochka/Tapochka';
+import { Button } from '@/shared/ui/Button';
+import { ScreenHeader } from '@/shared/ui/ScreenHeader';
+import { Tapochka } from '@/shared/ui/Tapochka';
 
 import styles from './DuelInvitePage.module.scss';
 

@@ -4,7 +4,7 @@ import path from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 
-const STYLES_DIR = path.resolve(import.meta.dirname, './src/styles');
+const STYLES_DIR = path.resolve(import.meta.dirname, './src/app/styles');
 
 export default defineConfig({
   plugins: [react()],
@@ -15,9 +15,9 @@ export default defineConfig({
     preprocessorOptions: {
       scss: {
         // Миксины доступны в каждом *.module.scss без импорта.
-        // Файлы из src/styles пропускаем, иначе mixins.scss подключит сам себя.
+        // Файлы из src/app/styles пропускаем, иначе mixins.scss подключит сам себя.
         additionalData: (source: string, filename: string) =>
-          filename.startsWith(STYLES_DIR) ? source : `@use "@/styles/mixins" as *;\n${source}`,
+          filename.startsWith(STYLES_DIR) ? source : `@use "@/app/styles/mixins" as *;\n${source}`,
       },
     },
   },

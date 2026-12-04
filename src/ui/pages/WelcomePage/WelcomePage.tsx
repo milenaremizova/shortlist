@@ -1,8 +1,8 @@
 import { useNavigate } from 'react-router';
 
 import roundIcon from '@/ui/assets/icons/round-icon.png';
-import { Button } from '@/ui/components/Button/Button';
-import { Tapochka } from '@/ui/components/Tapochka/Tapochka';
+import { Button } from '@/shared/ui/Button';
+import { Tapochka } from '@/shared/ui/Tapochka';
 
 import styles from './WelcomePage.module.scss';
 

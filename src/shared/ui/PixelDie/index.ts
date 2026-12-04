@@ -1,0 +1,1 @@
+export { PixelDie } from "./PixelDie";
