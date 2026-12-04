@@ -8,7 +8,7 @@ import { ConfirmSheet } from '@/shared/ui/ConfirmSheet';
 import { ItemCard } from '@/ui/components/ItemCard/ItemCard';
 import { ScreenHeader } from '@/shared/ui/ScreenHeader';
 import { Toast } from '@/shared/ui/Toast';
-import { plural } from '@/ui/plural';
+import { plural } from '@/shared/lib';
 
 import styles from './DuelTurnPage.module.scss';
 
