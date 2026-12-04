@@ -5,7 +5,7 @@ import { Avatar } from '@/shared/ui/Avatar';
 import { Button } from '@/shared/ui/Button';
 import { ScreenHeader } from '@/shared/ui/ScreenHeader';
 import { Tapochka } from '@/shared/ui/Tapochka';
-import { plural } from '@/ui/plural';
+import { plural } from '@/shared/lib';
 
 import styles from './DuelResultPage.module.scss';
 
