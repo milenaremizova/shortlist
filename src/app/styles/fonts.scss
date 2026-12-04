@@ -9,7 +9,7 @@ $latin:
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('../assets/fonts/onest-cyrillic-400-normal.woff2') format('woff2');
+  src: url('@/assets/fonts/onest-cyrillic-400-normal.woff2') format('woff2');
   unicode-range: $cyrillic;
 }
 
@@ -18,7 +18,7 @@ $latin:
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('../assets/fonts/onest-latin-400-normal.woff2') format('woff2');
+  src: url('@/assets/fonts/onest-latin-400-normal.woff2') format('woff2');
   unicode-range: $latin;
 }
 
@@ -27,7 +27,7 @@ $latin:
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('../assets/fonts/onest-cyrillic-500-normal.woff2') format('woff2');
+  src: url('@/assets/fonts/onest-cyrillic-500-normal.woff2') format('woff2');
   unicode-range: $cyrillic;
 }
 
@@ -36,7 +36,7 @@ $latin:
   font-style: normal;
   font-weight: 500;
   font-display: swap;
-  src: url('../assets/fonts/onest-latin-500-normal.woff2') format('woff2');
+  src: url('@/assets/fonts/onest-latin-500-normal.woff2') format('woff2');
   unicode-range: $latin;
 }
 
@@ -45,7 +45,7 @@ $latin:
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('../assets/fonts/onest-cyrillic-600-normal.woff2') format('woff2');
+  src: url('@/assets/fonts/onest-cyrillic-600-normal.woff2') format('woff2');
   unicode-range: $cyrillic;
 }
 
@@ -54,7 +54,7 @@ $latin:
   font-style: normal;
   font-weight: 600;
   font-display: swap;
-  src: url('../assets/fonts/onest-latin-600-normal.woff2') format('woff2');
+  src: url('@/assets/fonts/onest-latin-600-normal.woff2') format('woff2');
   unicode-range: $latin;
 }
 
@@ -63,7 +63,7 @@ $latin:
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('../assets/fonts/onest-cyrillic-700-normal.woff2') format('woff2');
+  src: url('@/assets/fonts/onest-cyrillic-700-normal.woff2') format('woff2');
   unicode-range: $cyrillic;
 }
 
@@ -72,7 +72,7 @@ $latin:
   font-style: normal;
   font-weight: 700;
   font-display: swap;
-  src: url('../assets/fonts/onest-latin-700-normal.woff2') format('woff2');
+  src: url('@/assets/fonts/onest-latin-700-normal.woff2') format('woff2');
   unicode-range: $latin;
 }
 
@@ -81,7 +81,7 @@ $latin:
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url('../assets/fonts/onest-cyrillic-800-normal.woff2') format('woff2');
+  src: url('@/assets/fonts/onest-cyrillic-800-normal.woff2') format('woff2');
   unicode-range: $cyrillic;
 }
 
@@ -90,7 +90,7 @@ $latin:
   font-style: normal;
   font-weight: 800;
   font-display: swap;
-  src: url('../assets/fonts/onest-latin-800-normal.woff2') format('woff2');
+  src: url('@/assets/fonts/onest-latin-800-normal.woff2') format('woff2');
   unicode-range: $latin;
 }
 
@@ -99,7 +99,7 @@ $latin:
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('../assets/fonts/dela-gothic-one-cyrillic-400-normal.woff2') format('woff2');
+  src: url('@/assets/fonts/dela-gothic-one-cyrillic-400-normal.woff2') format('woff2');
   unicode-range: $cyrillic;
 }
 
@@ -108,6 +108,6 @@ $latin:
   font-style: normal;
   font-weight: 400;
   font-display: swap;
-  src: url('../assets/fonts/dela-gothic-one-latin-400-normal.woff2') format('woff2');
+  src: url('@/assets/fonts/dela-gothic-one-latin-400-normal.woff2') format('woff2');
   unicode-range: $latin;
 }
