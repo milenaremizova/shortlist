@@ -1,11 +1,11 @@
 import type { PlayerId } from '@/domain/duel/dice';
 import type { DuelResult } from '@/domain/duel/DuelSession';
 import type { Participants } from '@/domain/duel/participant';
+import { plural } from '@/shared/lib';
 import { Avatar } from '@/shared/ui/Avatar';
 import { Button } from '@/shared/ui/Button';
 import { ScreenHeader } from '@/shared/ui/ScreenHeader';
 import { Tapochka } from '@/shared/ui/Tapochka';
-import { plural } from '@/shared/lib';
 
 import styles from './DuelResultPage.module.scss';
 

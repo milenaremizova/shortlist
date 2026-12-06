@@ -3,12 +3,12 @@ import { useState } from 'react';
 import { otherPlayer } from '@/domain/duel/dice';
 import type { DuelTurn } from '@/domain/duel/DuelSession';
 import type { Participants } from '@/domain/duel/participant';
+import { plural } from '@/shared/lib';
 import { Avatar } from '@/shared/ui/Avatar';
 import { ConfirmSheet } from '@/shared/ui/ConfirmSheet';
-import { ItemCard } from '@/ui/components/ItemCard/ItemCard';
 import { ScreenHeader } from '@/shared/ui/ScreenHeader';
 import { Toast } from '@/shared/ui/Toast';
-import { plural } from '@/shared/lib';
+import { ItemCard } from '@/ui/components/ItemCard/ItemCard';
 
 import styles from './DuelTurnPage.module.scss';
 

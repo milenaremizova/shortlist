@@ -2,13 +2,13 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 
 import { useHistory } from '@/app/hooks/useHistory';
+import { Separator } from '@/shared/ui/Separator';
+import { Tapochka } from '@/shared/ui/Tapochka';
 import duelIcon from '@/ui/assets/icons/duel-icon.svg';
 import eveningIcon from '@/ui/assets/icons/evening-icon.svg';
 import ratingIcon from '@/ui/assets/icons/rating-icon.svg';
 import starIcon from '@/ui/assets/icons/start-icon.svg';
 import { BottomNav } from '@/ui/components/BottomNav/BottomNav';
-import { Separator } from '@/shared/ui/Separator';
-import { Tapochka } from '@/shared/ui/Tapochka';
 import { summary } from '@/ui/history/formatHistory';
 
 import styles from './HomePage.module.scss';
