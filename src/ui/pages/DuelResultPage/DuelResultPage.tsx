@@ -6,6 +6,7 @@ import { Card } from '@/shared/ui/Card';
 import { Avatar } from '@/shared/ui/Avatar';
 import { Button } from '@/shared/ui/Button';
 import { ScreenHeader } from '@/shared/ui/ScreenHeader';
+import { Tag } from '@/shared/ui/Tag';
 import { Tapochka } from '@/shared/ui/Tapochka';
 
 import styles from './DuelResultPage.module.scss';
@@ -52,7 +53,7 @@ export function DuelResultPage({
 
       {result.kind === 'match' ? (
         <Card className={styles.winner}>
-          {result.item.tag && <span className={styles.tag}>{result.item.tag}</span>}
+          {result.item.tag && <Tag tone="accent" className={styles.tag}>{result.item.tag}</Tag>}
           <span className={styles.winnerTitle}>{result.item.title}</span>
           {result.item.meta && <span className={styles.meta}>{result.item.meta}</span>}
         </Card>
