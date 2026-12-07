@@ -2,6 +2,7 @@ import type { PlayerId } from '@/domain/duel/dice';
 import type { DuelResult } from '@/domain/duel/DuelSession';
 import type { Participants } from '@/domain/duel/participant';
 import { plural } from '@/shared/lib';
+import { Card } from '@/shared/ui/Card';
 import { Avatar } from '@/shared/ui/Avatar';
 import { Button } from '@/shared/ui/Button';
 import { ScreenHeader } from '@/shared/ui/ScreenHeader';
@@ -50,11 +51,11 @@ export function DuelResultPage({
       </div>
 
       {result.kind === 'match' ? (
-        <div className={styles.winner}>
+        <Card className={styles.winner}>
           {result.item.tag && <span className={styles.tag}>{result.item.tag}</span>}
           <span className={styles.winnerTitle}>{result.item.title}</span>
           {result.item.meta && <span className={styles.meta}>{result.item.meta}</span>}
-        </div>
+        </Card>
       ) : (
         <ul className={styles.favorites}>
           {ORDER.map((id) => (

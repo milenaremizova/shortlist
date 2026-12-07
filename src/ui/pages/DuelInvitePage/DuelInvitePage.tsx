@@ -1,3 +1,4 @@
+import { Card } from '@/shared/ui/Card';
 import { Button } from '@/shared/ui/Button';
 import { ScreenHeader } from '@/shared/ui/ScreenHeader';
 import { Tapochka } from '@/shared/ui/Tapochka';
@@ -5,7 +6,6 @@ import { Tapochka } from '@/shared/ui/Tapochka';
 import styles from './DuelInvitePage.module.scss';
 
 interface Props {
-  /** Код комнаты; null, онлайна в разработке, игра на одном телефоне. */
   roomCode: string | null;
   onPlayHere: () => void;
   onInvite: () => void;
@@ -58,14 +58,14 @@ export function DuelInvitePage({ roomCode, onPlayHere, onInvite, onJoin, onBack 
       </section>
 
       {online && (
-        <section className={styles.code}>
+        <Card className={styles.code}>
           <span className={styles.codeLabel}>Код комнаты</span>
           <span className={styles.codeValue}>{roomCode}</span>
           <span className={styles.codeHint}>Напарник вводит код в «Пара тапочек» на главной</span>
-        </section>
+        </Card>
       )}
       {!online && (
-        <section className={styles.code}>
+        <Card className={styles.code} shape="square">
           <span className={styles.codeLabel}>Как играть?</span>
           <ol className={styles.steps}>
             <li>Соберите варианты — 3 и больше</li>
@@ -73,7 +73,7 @@ export function DuelInvitePage({ roomCode, onPlayHere, onInvite, onJoin, onBack 
             <li>Выбирайте по очереди и передавайте телефон</li>
             <li>Выбрали одно и то же — мэтч!</li>
           </ol>
-        </section>
+        </Card>
       )}
 
       <div className={styles.actions}>

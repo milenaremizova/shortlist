@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it } from 'vitest';
 import { cleanup, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it } from 'vitest';
+
 import { Spinner } from './Spinner';
 
 afterEach(cleanup);
@@ -15,15 +16,15 @@ describe('Spinner', () => {
   });
 
   it('использует переданную подпись', () => {
-    render(<Spinner label='Ждем напарника'/>);
+    render(<Spinner label="Ждем напарника" />);
 
-    const spinner = screen.getByRole('status', {name: 'Ждем напарника'});
+    const spinner = screen.getByRole('status', { name: 'Ждем напарника' });
 
     expect(spinner).toBeTruthy();
   });
 
   it('добавляет внешний className к своему', () => {
-    render(<Spinner className='extra'/>);
+    render(<Spinner className="extra" />);
 
     const spinner = screen.getByRole('status');
 

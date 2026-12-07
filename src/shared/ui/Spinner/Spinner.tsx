@@ -7,7 +7,5 @@ interface Props {
 
 export function Spinner({ label = 'Загрузка', className }: Props) {
   const classes = [styles.spinner, className].filter(Boolean).join(' ');
-  return (
-    <span className={classes} role="status" aria-label={label} />
-  );
+  return <span className={classes} role="status" aria-label={label} />;
 }

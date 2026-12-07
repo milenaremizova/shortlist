@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router';
 
+import { Card } from '@/shared/ui/Card';
 import { Button } from '@/shared/ui/Button';
 import { Tapochka } from '@/shared/ui/Tapochka';
 import roundIcon from '@/ui/assets/icons/round-icon.png';
@@ -31,9 +32,8 @@ export function WelcomePage() {
         <img className={styles.circle} src={roundIcon} alt="" />
         <Tapochka className={styles.mascot} size={280} />
         <Sparkle className={styles.starSmall} />
-        <p className={styles.bubble}>Привет! Я Тапочка — помогу выбрать, чем занять вечер.</p>
+        <Card className={styles.bubble} shape='square' padding='compact'>Привет! Я Тапочка — помогу выбрать, чем занять вечер.</Card>
       </div>
-
       <p className={styles.lead}>
         Кино, ужин, напитки — выбирай одно из двух, а Тапочка соберёт то, что подходит тебе.
       </p>
