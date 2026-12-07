@@ -4,6 +4,7 @@ import { Avatar } from '@/shared/ui/Avatar';
 import { Button } from '@/shared/ui/Button';
 import { PixelDie } from '@/shared/ui/PixelDie';
 import { ScreenHeader } from '@/shared/ui/ScreenHeader';
+import { Tag } from '@/shared/ui/Tag';
 
 import styles from './DicePage.module.scss';
 
@@ -42,9 +43,7 @@ export function DicePage({ roll, participants, subject, onStart, onExit }: Props
               />
               <Avatar initial={participants[id].initial} tone={first ? 'accent' : 'muted'} />
               <span className={styles.name}>{participants[id].name}</span>
-              <span className={first ? styles.badgeFirst : styles.badge}>
-                {first ? 'Ходит первым' : 'Ходит вторым'}
-              </span>
+              <Tag tone={first ? 'accent' : 'glass'}>{first ? 'Ходит первым' : 'Ходит вторым'}</Tag>
             </div>
           );
         })}

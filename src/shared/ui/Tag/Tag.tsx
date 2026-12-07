@@ -3,7 +3,7 @@ import styles from './Tag.module.scss';
 
 interface Props {
   children: ReactNode;
-  tone?: 'soft' | 'accent';
+  tone?: 'soft' | 'accent' | 'glass';
   className?: string;
 }
 
