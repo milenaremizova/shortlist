@@ -8,6 +8,7 @@ import { Avatar } from '@/shared/ui/Avatar';
 import { ConfirmSheet } from '@/shared/ui/ConfirmSheet';
 import { ScreenHeader } from '@/shared/ui/ScreenHeader';
 import { Toast } from '@/shared/ui/Toast';
+import { VersusLayout } from '@/shared/ui/VersusLayout';
 import { ItemCard } from '@/ui/components/ItemCard/ItemCard';
 
 import styles from './DuelTurnPage.module.scss';
@@ -63,11 +64,13 @@ export function DuelTurnPage({ turn, participants, turnNumber, onChoose, onExit 
         {partner.name} не видит твой выбор. Совпадёте в выборе — раунд завершится сразу.
       </p>
 
-      <div className={styles.pair}>
-        <ItemCard item={turn.pair.left} onClick={() => onChoose(turn.pair.left.id)} />
-        <span className={styles.or}>или</span>
-        <ItemCard item={turn.pair.right} onClick={() => onChoose(turn.pair.right.id)} />
-      </div>
+      <VersusLayout
+        className={styles.pair}
+        direction="column"
+        start={<ItemCard item={turn.pair.left} onClick={() => onChoose(turn.pair.left.id)} />}
+        separator={<span className={styles.or}>или</span>}
+        end={<ItemCard item={turn.pair.right} onClick={() => onChoose(turn.pair.right.id)} />}
+      />
 
       <p className={styles.footer}>
         Мэтча пока нет

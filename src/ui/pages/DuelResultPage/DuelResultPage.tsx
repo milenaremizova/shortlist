@@ -2,12 +2,13 @@ import type { PlayerId } from '@/domain/duel/dice';
 import type { DuelResult } from '@/domain/duel/DuelSession';
 import type { Participants } from '@/domain/duel/participant';
 import { plural } from '@/shared/lib';
-import { Card } from '@/shared/ui/Card';
 import { Avatar } from '@/shared/ui/Avatar';
 import { Button } from '@/shared/ui/Button';
+import { Card } from '@/shared/ui/Card';
 import { ScreenHeader } from '@/shared/ui/ScreenHeader';
 import { Tag } from '@/shared/ui/Tag';
 import { Tapochka } from '@/shared/ui/Tapochka';
+import { VersusLayout } from '@/shared/ui/VersusLayout';
 
 import styles from './DuelResultPage.module.scss';
 
@@ -45,15 +46,23 @@ export function DuelResultPage({
           : 'Пары кончились, а общего не нашлось. Вот ваши фавориты:'}
       </p>
 
-      <div className={styles.slippers} aria-hidden="true">
-        <Tapochka size={110} />
-        <span className={styles.between}>{isMatch ? '♥' : '?'}</span>
-        <Tapochka size={110} palette="white" mirrored />
+      <div aria-hidden="true">
+        <VersusLayout
+          className={styles.slippers}
+          direction="row"
+          start={<Tapochka size={110} />}
+          separator={<span className={styles.between}>{isMatch ? '♥' : '?'}</span>}
+          end={<Tapochka size={110} palette="white" mirrored />}
+        />
       </div>
 
       {result.kind === 'match' ? (
         <Card className={styles.winner}>
-          {result.item.tag && <Tag tone="accent" className={styles.tag}>{result.item.tag}</Tag>}
+          {result.item.tag && (
+            <Tag tone="accent" className={styles.tag}>
+              {result.item.tag}
+            </Tag>
+          )}
           <span className={styles.winnerTitle}>{result.item.title}</span>
           {result.item.meta && <span className={styles.meta}>{result.item.meta}</span>}
         </Card>

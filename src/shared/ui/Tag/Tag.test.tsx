@@ -5,7 +5,7 @@ import { Tag } from './Tag';
 
 afterEach(cleanup);
 
-describe('Card', () => {
+describe('Tag', () => {
   it('показывает содержимое', () => {
     render(<Tag>содержимое</Tag>);
 
