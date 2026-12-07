@@ -1,7 +1,6 @@
 import { useEffect, useRef } from 'react';
 
 import { Button } from '../Button';
-
 import styles from './ConfirmSheet.module.scss';
 
 interface Props {

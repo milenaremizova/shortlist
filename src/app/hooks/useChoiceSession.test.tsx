@@ -3,8 +3,8 @@ import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { createRatingSession } from '@/domain/factories';
-import { identity } from '@/shared/lib';
 import { makeItem } from '@/domain/testing';
+import { identity } from '@/shared/lib';
 
 import { useChoiceSession } from './useChoiceSession';
 

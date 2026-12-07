@@ -1,4 +1,5 @@
 import type { Item } from '@/domain/types';
+import { Tag } from '@/shared/ui/Tag';
 
 import styles from './ItemCard.module.scss';
 
@@ -7,7 +8,6 @@ interface Props {
   onClick: () => void;
 }
 
-/** Карточка варианта для экранов выбора: сравнение, вечер, дуэль. */
 export function ItemCard({ item, onClick }: Props) {
   return (
     <button type="button" className={styles.card} onClick={onClick}>
@@ -17,7 +17,7 @@ export function ItemCard({ item, onClick }: Props) {
         <span className={styles.placeholder} aria-hidden="true"></span>
       )}
       <span className={styles.body}>
-        {item.tag && <span className={styles.tag}>{item.tag}</span>}
+        {item.tag && <Tag className={styles.tag}>{item.tag}</Tag>}
         <span className={styles.title}>{item.title}</span>
         {item.meta && <span className={styles.meta}>{item.meta}</span>}
         {item.description && <span className={styles.description}>{item.description}</span>}

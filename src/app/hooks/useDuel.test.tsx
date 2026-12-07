@@ -3,9 +3,9 @@ import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
 import { createDuelSession } from '@/domain/factories';
-import { identity } from '@/shared/lib';
 import { makeItem } from '@/domain/testing';
 import type { Item } from '@/domain/types';
+import { identity } from '@/shared/lib';
 
 import { useDuel } from './useDuel';
 
