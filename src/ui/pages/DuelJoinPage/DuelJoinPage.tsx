@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import { Button } from '@/shared/ui/Button';
+import { CodeInput } from '@/shared/ui/CodeInput/CodeInput';
 import { ScreenHeader } from '@/shared/ui/ScreenHeader';
 import { Tapochka } from '@/shared/ui/Tapochka';
 
@@ -16,7 +17,6 @@ interface Props {
 
 export function DuelJoinPage({ onJoin, onBack, error }: Props) {
   const [code, setCode] = useState('');
-  const digits = Array.from({ length: CODE_LENGTH }, (_, i) => code[i] ?? '');
 
   return (
     <main className={styles.screen}>
@@ -35,29 +35,14 @@ export function DuelJoinPage({ onJoin, onBack, error }: Props) {
         Напарник видит {CODE_LENGTH} цифры у себя на экране «Выбор на двоих».
       </p>
 
-      <label className={styles.cells}>
-        <span className={styles.visuallyHidden}>Код комнаты</span>
-        <input
-          className={styles.input}
-          value={code}
-          onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, CODE_LENGTH))}
-          inputMode="numeric"
-          autoComplete="one-time-code"
-          maxLength={CODE_LENGTH}
-          autoFocus
-        />
-        {digits.map((digit, i) => (
-          <span
-            key={i}
-            className={[styles.cell, i === code.length && styles.cellActive]
-              .filter(Boolean)
-              .join(' ')}
-            aria-hidden="true"
-          >
-            {digit}
-          </span>
-        ))}
-      </label>
+      <CodeInput
+        label="Код комнаты"
+        value={code}
+        onChange={setCode}
+        length={CODE_LENGTH}
+        invalid={Boolean(error)}
+        autoFocus
+      />
 
       {error && (
         <p className={styles.error} role="alert">
