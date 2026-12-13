@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router';
 
 import { useItemSearch } from '@/app/hooks/useItemSearch';
@@ -6,6 +6,7 @@ import { MAX_POOL, MIN_POOL, usePool } from '@/app/hooks/usePool';
 import type { Item, PoolDraft } from '@/domain/types';
 import { Button } from '@/shared/ui/Button';
 import { ScreenHeader } from '@/shared/ui/ScreenHeader';
+import { TextField } from '@/shared/ui/TextField';
 
 import styles from './PoolPage.module.scss';
 
@@ -51,9 +52,6 @@ export function PoolPage({
   const [title, setTitle] = useState('');
   const pool = usePool();
   const search = useItemSearch('film');
-  const titleId = useId();
-  const searchId = useId();
-  const hintId = useId();
 
   function handlePick(item: Item) {
     pool.add(item);
@@ -68,24 +66,14 @@ export function PoolPage({
     <main className={styles.screen}>
       <ScreenHeader title={heading} onBack={() => navigate(-1)} />
 
-      <div className={styles.field}>
-        <label className={styles.label} htmlFor={titleId}>
-          {titleLabel}
-        </label>
-        <div className={styles.inputWrap}>
-          <span className={styles.icon}>
-            <PencilIcon />
-          </span>
-          <input
-            id={titleId}
-            className={styles.input}
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            placeholder={titlePlaceholder}
-            maxLength={60}
-          />
-        </div>
-      </div>
+      <TextField
+        label={titleLabel}
+        icon={<PencilIcon />}
+        value={title}
+        onChange={(e) => setTitle(e.target.value)}
+        placeholder={titlePlaceholder}
+        maxLength={60}
+      />
 
       <section className={styles.field}>
         <h2 className={styles.caption}>Варианты: {pool.items.length}</h2>
@@ -109,29 +97,18 @@ export function PoolPage({
       </section>
 
       <div className={styles.field}>
-        <label className={styles.label} htmlFor={searchId}>
-          Добавить вариант
-        </label>
-        <div className={styles.inputWrap}>
-          <span className={styles.icon}>
-            <PlusIcon />
-          </span>
-          <input
-            id={searchId}
-            type="search"
-            className={styles.input}
-            value={search.query}
-            onChange={(e) => search.setQuery(e.target.value)}
-            disabled={pool.isFull}
-            placeholder={pool.isFull ? `Максимум ${MAX_POOL} вариантов` : 'Название фильма'}
-            aria-describedby={pool.canStart ? undefined : hintId}
-          />
-        </div>
-        {!pool.canStart && (
-          <p id={hintId} className={styles.hint}>
-            Нужно минимум {MIN_POOL} варианта — сравним их попарно.
-          </p>
-        )}
+        <TextField
+          label="Добавить вариант"
+          icon={<PlusIcon />}
+          type="search"
+          value={search.query}
+          onChange={(e) => search.setQuery(e.target.value)}
+          disabled={pool.isFull}
+          placeholder={pool.isFull ? `Максимум ${MAX_POOL} вариантов` : 'Название фильма'}
+          hint={
+            pool.canStart ? undefined : `Нужно минимум ${MIN_POOL} варианта — сравним их попарно.`
+          }
+        />
 
         <p className={styles.status} aria-live="polite">
           {search.status === 'loading' && 'Ищу...'}
