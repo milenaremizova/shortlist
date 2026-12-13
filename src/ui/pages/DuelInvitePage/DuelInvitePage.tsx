@@ -1,7 +1,8 @@
-import { Card } from '@/shared/ui/Card';
 import { Button } from '@/shared/ui/Button';
+import { Card } from '@/shared/ui/Card';
 import { ScreenHeader } from '@/shared/ui/ScreenHeader';
 import { Tapochka } from '@/shared/ui/Tapochka';
+import { NumberedList } from '@/shared/ui/NumberedList';
 
 import styles from './DuelInvitePage.module.scss';
 
@@ -67,12 +68,15 @@ export function DuelInvitePage({ roomCode, onPlayHere, onInvite, onJoin, onBack 
       {!online && (
         <Card className={styles.code} shape="square">
           <span className={styles.codeLabel}>Как играть?</span>
-          <ol className={styles.steps}>
-            <li>Соберите варианты — 3 и больше</li>
-            <li>Кубики разыграют первый ход</li>
-            <li>Выбирайте по очереди и передавайте телефон</li>
-            <li>Выбрали одно и то же — мэтч!</li>
-          </ol>
+          <NumberedList
+            className={styles.steps}
+            items={[
+              'Соберите варианты: 3 и больше',
+              'Кубики разыгрывают первый ход',
+              'Выбирайте по очереди и передавайте телефон',
+              'Выбрали одно и то же — ура, мэтч!',
+            ]}
+          />
         </Card>
       )}
 
