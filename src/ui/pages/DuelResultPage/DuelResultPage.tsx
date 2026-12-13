@@ -9,6 +9,7 @@ import { ScreenHeader } from '@/shared/ui/ScreenHeader';
 import { Tag } from '@/shared/ui/Tag';
 import { Tapochka } from '@/shared/ui/Tapochka';
 import { VersusLayout } from '@/shared/ui/VersusLayout';
+import { ListRow } from '@/shared/ui/ListRow';
 
 import styles from './DuelResultPage.module.scss';
 
@@ -70,15 +71,18 @@ export function DuelResultPage({
         <ul className={styles.favorites}>
           {ORDER.map((id) => (
             <li key={id} className={styles.favorite}>
-              <Avatar
-                initial={participants[id].initial}
-                tone={id === 'host' ? 'accent' : 'warm'}
-                size="sm"
+              <ListRow
+                leading={
+                  <Avatar
+                    initial={participants[id].initial}
+                    tone={id === 'host' ? 'accent' : 'warm'}
+                    size="sm"
+                  />
+                }
+                overline={`Фаворит · ${participants[id].name}`}
+                title={result.favorites[id].title}
+                truncate={false}
               />
-              <span className={styles.favoriteText}>
-                <span className={styles.favoriteLabel}>Фаворит · {participants[id].name}</span>
-                <span className={styles.favoriteTitle}>{result.favorites[id].title}</span>
-              </span>
             </li>
           ))}
         </ul>

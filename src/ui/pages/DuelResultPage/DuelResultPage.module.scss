@@ -71,32 +71,12 @@
 }
 
 .favorite {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
   border: 2px solid var(--color-text-primary);
   border-radius: var(--radius-md);
   background: var(--color-bg-surface);
   box-shadow: var(--shadow-hard-s);
   color: var(--color-text-primary);
-}
-
-.favoriteText {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.favoriteLabel {
-  color: var(--color-text-secondary);
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-}
-
-.favoriteTitle {
-  font-weight: 700;
 }
 
 .hint {
