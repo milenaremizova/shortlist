@@ -1,0 +1,1 @@
+export { VersusLayout } from "./VersusLayout";

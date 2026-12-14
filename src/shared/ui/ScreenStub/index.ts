@@ -1,2 +1,1 @@
-export { ScreenStub } from "./ScreenStub";
-
+export { ScreenStub } from './ScreenStub';

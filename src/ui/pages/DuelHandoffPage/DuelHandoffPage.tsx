@@ -1,24 +1,21 @@
 import { useState } from 'react';
 
-import type { Participant } from '@/domain/duel/participant';
+import { getInitial, type User } from '@/entities/user';
 import type { Item } from '@/domain/types';
 import { Avatar } from '@/shared/ui/Avatar';
 import { Button } from '@/shared/ui/Button';
+import { Card } from '@/shared/ui/Card';
 import { ConfirmSheet } from '@/shared/ui/ConfirmSheet';
 import { ScreenHeader } from '@/shared/ui/ScreenHeader';
+import { Spinner } from '@/shared/ui/Spinner';
 import { Tapochka } from '@/shared/ui/Tapochka';
 
 import styles from './DuelHandoffPage.module.scss';
 
 interface Props {
-  next: Participant;
+  next: User;
   turnNumber: number;
-  /**
-   * Онлайн: свой выбор, который показываем, пока ждём напарника.
-   * На одном телефоне не передаём - следующий игрок не должен его увидеть.
-   */
   pick?: Item;
-  /** Есть — на одном телефоне: кнопка «готов». Нет — онлайн: ждём напарника. */
   onReady?: () => void;
   onExit: () => void;
 }
@@ -37,10 +34,10 @@ export function DuelHandoffPage({ next, turnNumber, pick, onReady, onExit }: Pro
       </h2>
 
       {pick ? (
-        <div className={styles.pick}>
+        <Card className={styles.pick} tone="accent">
           <span className={styles.pickTitle}>{pick.title}</span>
           {pick.meta && <span className={styles.pickMeta}>{pick.meta}</span>}
-        </div>
+        </Card>
       ) : (
         <div className={styles.hero}>
           <Tapochka size={150} />
@@ -48,7 +45,7 @@ export function DuelHandoffPage({ next, turnNumber, pick, onReady, onExit }: Pro
       )}
 
       <section className={styles.next}>
-        <Avatar initial={next.initial} size="lg" />
+        <Avatar initial={getInitial(next)} size="lg" />
         <p className={styles.lead}>
           {onReady ? (
             <>
@@ -69,7 +66,7 @@ export function DuelHandoffPage({ next, turnNumber, pick, onReady, onExit }: Pro
           Продолжить
         </Button>
       ) : (
-        <span className={styles.spinner} role="status" aria-label="Ждём" />
+        <Spinner className={styles.spinnerSlot} />
       )}
 
       {confirmExit && (

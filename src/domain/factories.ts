@@ -1,8 +1,9 @@
+import { identity, shuffle, type ShuffleFn } from '@/shared/lib';
+
 import type { ChoiceSession } from './ChoiceSession';
 import { rollForFirstTurn, type DiceRoll, type RandomFn } from './duel/dice';
 import { coin, DuelSession, type CoinFn } from './duel/DuelSession';
 import { RankingSession } from './RankingSession';
-import { identity, shuffle, type ShuffleFn } from '@/shared/lib';
 import { MergeSortStrategy } from './strategies/MergeSortStrategy';
 import type { Item } from './types';
 

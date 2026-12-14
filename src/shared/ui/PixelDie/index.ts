@@ -1,1 +1,1 @@
-export { PixelDie } from "./PixelDie";
+export { PixelDie } from './PixelDie';

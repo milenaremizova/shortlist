@@ -1,0 +1,31 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  counter-increment: step;
+
+  &::before {
+    content: counter(step);
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 2px solid var(--color-text-primary);
+    border-radius: var(--radius-full);
+    background: var(--color-bg-accent);
+    font-family: var(--font-display);
+    font-size: 13px;
+    color: var(--color-text-primary);
+  }
+}

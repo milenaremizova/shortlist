@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { createDuelSession, createRatingSession } from './factories';
 import { identity } from '@/shared/lib';
+
+import { createDuelSession, createRatingSession } from './factories';
 import { makeItem } from './testing';
 
 describe('createRatingSession', () => {

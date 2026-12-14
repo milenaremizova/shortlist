@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 
 import { useRatingSession } from '@/app/hooks/useChoiceSession';
 import type { Item, Ranking } from '@/domain/types';
+import { VersusLayout } from '@/shared/ui/VersusLayout';
 import { ItemCard } from '@/ui/components/ItemCard/ItemCard';
 
 import styles from './ComparisonPage.module.scss';
@@ -39,11 +40,13 @@ export function ComparisonPage({ items, onDone, onExit }: Props) {
       </h2>
       <p className={styles.lead}>Необходимо выбрать один вариант. Из ответов соберётся топ.</p>
       {pair && (
-        <div className={styles.pair}>
-          <ItemCard item={pair.left} onClick={() => choose(pair.left.id)} />
-          <span className={styles.or}>или</span>
-          <ItemCard item={pair.right} onClick={() => choose(pair.right.id)} />
-        </div>
+        <VersusLayout
+          className={styles.pair}
+          direction="column"
+          start={<ItemCard item={pair.left} onClick={() => choose(pair.left.id)} />}
+          separator={<span className={styles.or}>или</span>}
+          end={<ItemCard item={pair.right} onClick={() => choose(pair.right.id)} />}
+        />
       )}
       <footer className={styles.footer}>
         <p className={styles.hint}>Нажми на карточку</p>

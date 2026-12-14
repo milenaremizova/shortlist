@@ -58,23 +58,6 @@
   font-weight: 700;
 }
 
-.badge,
-.badgeFirst {
-  padding: 2px var(--space-3);
-  border-radius: var(--radius-full);
-  font-size: 12px;
-  font-weight: 700;
-}
-
-.badge {
-  background: rgb(255 255 255 / 18%);
-}
-
-.badgeFirst {
-  background: var(--color-bg-accent);
-  color: var(--color-text-primary);
-}
-
 .subject {
   display: flex;
   flex-direction: column;

@@ -41,7 +41,7 @@ describe('summary', () => {
   it('для рейтинга показывает победителя', () => {
     const rating = { ...entry('r', '2026-10-01T18:00:00'), items: [makeItem('Дюна')] };
 
-        expect(summary(rating)).toBe('Топ: Дюна');
+    expect(summary(rating)).toBe('Топ: Дюна');
   });
 });
 

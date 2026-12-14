@@ -1,0 +1,24 @@
+.card {
+  border: 2px solid var(--color-text-primary);
+  box-shadow: var(--shadow-hard-m);
+}
+
+.surface {
+  background: var(--color-bg-surface);
+}
+
+.accent {
+  background: var(--color-bg-accent);
+}
+
+.regular {
+  padding: var(--space-4) var(--space-5);
+}
+
+.compact {
+  padding: var(--space-3);
+}
+
+.rounded {
+  border-radius: var(--radius-md);
+}
