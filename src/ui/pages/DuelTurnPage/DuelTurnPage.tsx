@@ -3,8 +3,8 @@ import { useState } from 'react';
 import { otherPlayer } from '@/domain/duel/dice';
 import type { DuelTurn } from '@/domain/duel/DuelSession';
 import type { Participants } from '@/domain/duel/participant';
+import { UserBadge } from '@/entities/user';
 import { plural } from '@/shared/lib';
-import { Avatar } from '@/shared/ui/Avatar';
 import { ConfirmSheet } from '@/shared/ui/ConfirmSheet';
 import { ScreenHeader } from '@/shared/ui/ScreenHeader';
 import { Toast } from '@/shared/ui/Toast';
@@ -39,20 +39,8 @@ export function DuelTurnPage({ turn, participants, turnNumber, onChoose, onExit 
       )}
 
       <div className={styles.players}>
-        <span className={styles.player}>
-          <Avatar initial={me.initial} size="lg" />
-          <span className={styles.playerText}>
-            <span className={styles.playerName}>{me.name}</span>
-            <span className={`${styles.playerHint} ${styles.playerHintAccent}`}>выбирает</span>
-          </span>
-        </span>
-        <span className={styles.player}>
-          <Avatar initial={partner.initial} tone="muted" size="lg" />
-          <span className={styles.playerText}>
-            <span className={styles.playerName}>{partner.name}</span>
-            <span className={styles.playerHint}>{passed > 0 ? 'уже выбрал' : 'ждёт'}</span>
-          </span>
-        </span>
+        <UserBadge user={me} status="выбирает" active />
+        <UserBadge user={partner} status={passed > 0 ? 'уже выбрал' : 'ждёт'} />
       </div>
 
       <h2 className={styles.heading}>

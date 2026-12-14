@@ -4,8 +4,9 @@ import { Navigate, Route, Routes, useNavigate } from 'react-router';
 import { useDuel } from '@/app/hooks/useDuel';
 import { useDependencies } from '@/app/providers/dependencies';
 import type { DuelResult } from '@/domain/duel/DuelSession';
+import { getInitial } from '@/entities/user';
 import type { PoolDraft } from '@/domain/types';
-import { LOCAL_PARTICIPANTS } from '@/ui/duel/participants';
+import { LOCAL_PLAYERS } from '@/domain/duel/localPlayers';
 import { DicePage } from '@/ui/pages/DicePage/DicePage';
 import { DuelHandoffPage } from '@/ui/pages/DuelHandoffPage/DuelHandoffPage';
 import { DuelInvitePage } from '@/ui/pages/DuelInvitePage/DuelInvitePage';
@@ -20,7 +21,7 @@ export function DuelFlow() {
   const { history } = useDependencies();
   const duel = useDuel();
   const [draft, setDraft] = useState<PoolDraft | null>(null);
-  const participants = LOCAL_PARTICIPANTS;
+  const participants = LOCAL_PLAYERS;
 
   function handleStart(next: PoolDraft) {
     setDraft(next);
@@ -161,7 +162,7 @@ export function DuelFlow() {
         element={
           <DuelWaitingPage
             roomCode="4827"
-            myInitial={participants.host.initial}
+            myInitial={getInitial(participants.host)}
             onCancel={() => navigate('/duel/invite')}
           />
         }
