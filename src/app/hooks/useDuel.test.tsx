@@ -4,14 +4,14 @@ import { describe, expect, it } from 'vitest';
 
 import { createDuelSession } from '@/domain/factories';
 import { makeItem } from '@/domain/testing';
-import type { Item } from '@/domain/types';
+import type { Option } from '@/entities/option';
 import { identity } from '@/shared/lib';
 
 import { useDuel } from './useDuel';
 
 const pool = ['a', 'b', 'c'].map((id) => makeItem(id));
 
-function createFixed(items: readonly Item[]) {
+function createFixed(items: readonly Option[]) {
   const rolls = [0.9999, 0];
   let index = 0;
   return createDuelSession(items, {

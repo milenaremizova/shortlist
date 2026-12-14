@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router';
 
 import { useItemSearch } from '@/app/hooks/useItemSearch';
 import { MAX_POOL, MIN_POOL, usePool } from '@/app/hooks/usePool';
-import type { Item, PoolDraft } from '@/domain/types';
+import type { PoolDraft } from '@/domain/types';
+import type { Option } from '@/entities/option';
 import { Button } from '@/shared/ui/Button';
 import { ScreenHeader } from '@/shared/ui/ScreenHeader';
 import { TextField } from '@/shared/ui/TextField';
@@ -53,7 +54,7 @@ export function PoolPage({
   const pool = usePool();
   const search = useItemSearch('film');
 
-  function handlePick(item: Item) {
+  function handlePick(item: Option) {
     pool.add(item);
     search.setQuery('');
   }

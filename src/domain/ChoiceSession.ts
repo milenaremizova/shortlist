@@ -1,4 +1,5 @@
-import type { Pair, Ranking, SessionProgress } from './types';
+import type { Ranking, SessionProgress } from './types';
+import type { Pair } from '@/entities/option';
 
 /**
  * Общий интерфейс сессии ранжирования: свой рейтинг, раунд вечера.

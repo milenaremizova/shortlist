@@ -1,19 +1,4 @@
-export type ItemCategory = 'film' | 'food' | 'drink' | 'custom';
-
-export interface Item {
-  id: string;
-  title: string;
-  category: ItemCategory;
-  tag?: string;
-  description?: string;
-  meta?: string;
-  imageUrl: string | null;
-}
-
-export interface Pair {
-  left: Item;
-  right: Item;
-}
+import type { Option } from "@/entities/option/model/types";
 
 export interface Comparison {
   leftId: string;
@@ -22,7 +7,7 @@ export interface Comparison {
 }
 
 export interface Ranking {
-  places: Item[];
+  places: Option[];
   isFinal: boolean;
 }
 
@@ -33,5 +18,5 @@ export interface SessionProgress {
 
 export interface PoolDraft {
   title: string;
-  items: Item[];
+  items: Option[];
 }

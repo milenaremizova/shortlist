@@ -9,7 +9,7 @@ import { ConfirmSheet } from '@/shared/ui/ConfirmSheet';
 import { ScreenHeader } from '@/shared/ui/ScreenHeader';
 import { Toast } from '@/shared/ui/Toast';
 import { VersusLayout } from '@/shared/ui/VersusLayout';
-import { ItemCard } from '@/ui/components/ItemCard/ItemCard';
+import { OptionCard } from '@/entities/option';
 
 import styles from './DuelTurnPage.module.scss';
 
@@ -55,9 +55,9 @@ export function DuelTurnPage({ turn, participants, turnNumber, onChoose, onExit 
       <VersusLayout
         className={styles.pair}
         direction="column"
-        start={<ItemCard item={turn.pair.left} onClick={() => onChoose(turn.pair.left.id)} />}
+        start={<OptionCard option={turn.pair.left} onClick={() => onChoose(turn.pair.left.id)} />}
         separator={<span className={styles.or}>или</span>}
-        end={<ItemCard item={turn.pair.right} onClick={() => onChoose(turn.pair.right.id)} />}
+        end={<OptionCard option={turn.pair.right} onClick={() => onChoose(turn.pair.right.id)} />}
       />
 
       <p className={styles.footer}>

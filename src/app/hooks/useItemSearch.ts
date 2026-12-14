@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 
 import { ApiError } from '@/api/ApiError';
-import type { Item, ItemCategory } from '@/domain/types';
+import type { Option, ItemCategory } from '@/entities/option';
 
 import { useDependencies } from '../providers/dependencies';
 
@@ -13,7 +13,7 @@ export function useItemSearch(category: ItemCategory) {
   const provider = useDependencies().providers[category];
 
   const [query, setQuery] = useState('');
-  const [items, setItems] = useState<Item[]>([]);
+  const [items, setItems] = useState<Option[]>([]);
   const [status, setStatus] = useState<SearchStatus>('idle');
   const [error, setError] = useState<string | null>(null);
 

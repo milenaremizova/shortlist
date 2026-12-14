@@ -1,14 +1,14 @@
 import { useState } from 'react';
 
-import type { Item } from '@/domain/types';
+import type { Option } from '@/entities/option';
 
 export const MIN_POOL = 3;
 export const MAX_POOL = 16;
 
 export function usePool() {
-  const [items, setItems] = useState<Item[]>([]);
+  const [items, setItems] = useState<Option[]>([]);
 
-  function add(item: Item) {
+  function add(item: Option) {
     setItems((prev) => {
       if (prev.some((x) => x.id === item.id) || prev.length >= MAX_POOL) return prev;
       const nextPrev = [...prev, item];

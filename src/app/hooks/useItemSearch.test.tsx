@@ -8,7 +8,7 @@ import type { RatingDraftRepository } from '@/api/draft/RatingDraftRepository';
 import type { HistoryRepository } from '@/api/history/HistoryRepository';
 import type { ItemProvider } from '@/api/ItemProvider';
 import { makeItem } from '@/domain/testing';
-import type { Item } from '@/domain/types';
+import type { Option } from '@/entities/option';
 
 import { DependenciesProvider } from '../providers/DependenciesProvider';
 import { useItemSearch } from './useItemSearch';
@@ -47,7 +47,7 @@ describe('useItemSearch', () => {
   });
 
   it('поздний ответ на старый запрос не затирает новый', async () => {
-    const answers: Array<(items: Item[]) => void> = [];
+    const answers: Array<(items: Option[]) => void> = [];
     const search = vi.fn<ItemProvider['search']>(
       () => new Promise((resolve) => answers.push(resolve)),
     );

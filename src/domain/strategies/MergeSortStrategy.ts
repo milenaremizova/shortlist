@@ -1,10 +1,11 @@
 import type { RankingStrategy } from '../RankingStrategy';
-import type { Comparison, Item, Pair, Ranking } from '../types';
+import type { Comparison, Ranking } from '../types';
+import type { Option, Pair } from '@/entities/option';
 
 interface MergeState {
-  left: Item[];
-  right: Item[];
-  merged: Item[];
+  left: Option[];
+  right: Option[];
+  merged: Option[];
 }
 
 /**
@@ -13,11 +14,11 @@ interface MergeState {
  * Порядок пула задаёт вызывающий код: перемешивание — не забота стратегии.
  */
 export class MergeSortStrategy implements RankingStrategy {
-  private readonly runs: Item[][];
+  private readonly runs: Option[][];
   private readonly total: number;
   private mergeState: MergeState | null = null; // null — слияние пары кучек ещё не начато
 
-  constructor(pool: readonly Item[]) {
+  constructor(pool: readonly Option[]) {
     this.runs = pool.map((item) => [item]);
     this.total = pool.length;
   }

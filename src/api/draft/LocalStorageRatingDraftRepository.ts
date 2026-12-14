@@ -1,5 +1,6 @@
 import { safeLocalStorage } from '@/api/storage';
-import type { Item, Ranking } from '@/domain/types';
+import type { Ranking } from '@/domain/types';
+import type { Option } from '@/entities/option';
 
 import type { RatingDraft, RatingDraftRepository } from './RatingDraftRepository';
 
@@ -45,11 +46,11 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null;
 }
 
-function isItem(value: unknown): value is Item {
+function isItem(value: unknown): value is Option {
   return isRecord(value) && typeof value.id === 'string' && typeof value.title === 'string';
 }
 
-function isItemList(value: unknown): value is Item[] {
+function isItemList(value: unknown): value is Option[] {
   return Array.isArray(value) && value.every(isItem);
 }
 

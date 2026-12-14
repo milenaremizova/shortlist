@@ -1,4 +1,4 @@
-import type { Item, ItemCategory } from '@/domain/types';
+import type { Option, ItemCategory } from '@/entities/option';
 
 /**
  * Откуда берутся варианты. У каждой категории своя реализация:
@@ -7,7 +7,7 @@ import type { Item, ItemCategory } from '@/domain/types';
  */
 export interface ItemProvider {
   readonly category: ItemCategory;
-  search(query: string, signal?: AbortSignal): Promise<Item[]>;
+  search(query: string, signal?: AbortSignal): Promise<Option[]>;
 }
 
 // TODO(этап 3): PresetProvider — food.json / drinks.json, фото через прокси к Pexels
