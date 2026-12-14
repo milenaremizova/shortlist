@@ -10,6 +10,7 @@ import { Tag } from '@/shared/ui/Tag';
 import { Tapochka } from '@/shared/ui/Tapochka';
 import { VersusLayout } from '@/shared/ui/VersusLayout';
 import { ListRow } from '@/shared/ui/ListRow';
+import { getInitial } from '@/entities/user';
 
 import styles from './DuelResultPage.module.scss';
 
@@ -74,7 +75,7 @@ export function DuelResultPage({
               <ListRow
                 leading={
                   <Avatar
-                    initial={participants[id].initial}
+                    initial={getInitial(participants[id])}
                     tone={id === 'host' ? 'accent' : 'warm'}
                     size="sm"
                   />

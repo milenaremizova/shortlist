@@ -1,5 +1,6 @@
 import type { DiceRoll, PlayerId } from '@/domain/duel/dice';
 import type { Participants } from '@/domain/duel/participant';
+import { getInitial } from '@/entities/user';
 import { Avatar } from '@/shared/ui/Avatar';
 import { Button } from '@/shared/ui/Button';
 import { PixelDie } from '@/shared/ui/PixelDie';
@@ -41,7 +42,8 @@ export function DicePage({ roll, participants, subject, onStart, onExit }: Props
                 size={88}
                 className={styles.die}
               />
-              <Avatar initial={participants[id].initial} tone={first ? 'accent' : 'muted'} />
+
+              <Avatar initial={getInitial(participants[id])} tone={first ? 'accent' : 'muted'} />
               <span className={styles.name}>{participants[id].name}</span>
               <Tag tone={first ? 'accent' : 'glass'}>{first ? 'Ходит первым' : 'Ходит вторым'}</Tag>
             </div>

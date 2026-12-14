@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import type { Participant } from '@/domain/duel/participant';
+import { getInitial, type User } from '@/entities/user';
 import type { Item } from '@/domain/types';
 import { Avatar } from '@/shared/ui/Avatar';
 import { Button } from '@/shared/ui/Button';
@@ -13,7 +13,7 @@ import { Tapochka } from '@/shared/ui/Tapochka';
 import styles from './DuelHandoffPage.module.scss';
 
 interface Props {
-  next: Participant;
+  next: User;
   turnNumber: number;
   pick?: Item;
   onReady?: () => void;
@@ -45,7 +45,7 @@ export function DuelHandoffPage({ next, turnNumber, pick, onReady, onExit }: Pro
       )}
 
       <section className={styles.next}>
-        <Avatar initial={next.initial} size="lg" />
+        <Avatar initial={getInitial(next)} size="lg" />
         <p className={styles.lead}>
           {onReady ? (
             <>

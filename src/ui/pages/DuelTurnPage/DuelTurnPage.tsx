@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { otherPlayer } from '@/domain/duel/dice';
 import type { DuelTurn } from '@/domain/duel/DuelSession';
 import type { Participants } from '@/domain/duel/participant';
+import { getInitial } from '@/entities/user';
 import { plural } from '@/shared/lib';
 import { Avatar } from '@/shared/ui/Avatar';
 import { ConfirmSheet } from '@/shared/ui/ConfirmSheet';
@@ -40,14 +41,14 @@ export function DuelTurnPage({ turn, participants, turnNumber, onChoose, onExit 
 
       <div className={styles.players}>
         <span className={styles.player}>
-          <Avatar initial={me.initial} size="lg" />
+          <Avatar initial={getInitial(me)} size="lg" />
           <span className={styles.playerText}>
             <span className={styles.playerName}>{me.name}</span>
             <span className={`${styles.playerHint} ${styles.playerHintAccent}`}>выбирает</span>
           </span>
         </span>
         <span className={styles.player}>
-          <Avatar initial={partner.initial} tone="muted" size="lg" />
+          <Avatar initial={getInitial(partner)} tone="muted" size="lg" />
           <span className={styles.playerText}>
             <span className={styles.playerName}>{partner.name}</span>
             <span className={styles.playerHint}>{passed > 0 ? 'уже выбрал' : 'ждёт'}</span>
