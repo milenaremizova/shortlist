@@ -20,7 +20,7 @@ function memoryStorage(initial: Record<string, string> = {}) {
 function draft(): RatingDraft {
   return {
     title: 'На неделю',
-    items: [makeItem('a'), makeItem('b'), makeItem('c')],
+    options: [makeItem('a'), makeItem('b'), makeItem('c')],
     ranking: null,
   };
 }

@@ -1,10 +1,11 @@
-import type { PoolDraft, Ranking } from '@/domain/types';
+import type { Ranking } from '@/domain/types';
+import type { Pool } from '@/entities/pool';
 
 /**
  * Незаконченный «Свой рейтинг»: то, что нужно, чтобы пережить обновление страницы.
  * Шаг отдельно не храним: есть ranking — мы на итоге, нет — на сравнении.
  */
-export interface RatingDraft extends PoolDraft {
+export interface RatingDraft extends Pool {
   ranking: Ranking | null;
 }
 

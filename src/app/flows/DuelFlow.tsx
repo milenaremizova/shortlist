@@ -5,7 +5,7 @@ import { useDuel } from '@/app/hooks/useDuel';
 import { useDependencies } from '@/app/providers/dependencies';
 import type { DuelResult } from '@/domain/duel/DuelSession';
 import { getInitial } from '@/entities/user';
-import type { PoolDraft } from '@/domain/types';
+import type { Pool } from '@/entities/pool';
 import { LOCAL_PLAYERS } from '@/domain/duel/localPlayers';
 import { DicePage } from '@/ui/pages/DicePage/DicePage';
 import { DuelHandoffPage } from '@/ui/pages/DuelHandoffPage/DuelHandoffPage';
@@ -20,18 +20,18 @@ export function DuelFlow() {
   const navigate = useNavigate();
   const { history } = useDependencies();
   const duel = useDuel();
-  const [draft, setDraft] = useState<PoolDraft | null>(null);
+  const [draft, setDraft] = useState<Pool | null>(null);
   const participants = LOCAL_PLAYERS;
 
-  function handleStart(next: PoolDraft) {
+  function handleStart(next: Pool) {
     setDraft(next);
-    duel.start(next.items);
+    duel.start(next.options);
     navigate('/duel/dice');
   }
 
   function handleRestart() {
     if (draft === null) return;
-    duel.start(draft.items);
+    duel.start(draft.options);
     navigate('/duel/dice');
   }
 
