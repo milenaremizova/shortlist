@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApiError } from '@/api/ApiError';
 import type { RatingDraftRepository } from '@/api/draft/RatingDraftRepository';
 import type { HistoryRepository } from '@/api/history/HistoryRepository';
-import type { ItemProvider } from '@/api/ItemProvider';
+import type { ItemProvider } from '@/api/options';
 import { makeItem } from '@/domain/testing';
 import type { Option } from '@/entities/option';
 

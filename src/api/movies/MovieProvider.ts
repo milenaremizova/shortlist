@@ -1,7 +1,7 @@
 import type { Option, ItemCategory } from '@/entities/option';
 
 import { ApiError } from '../ApiError';
-import type { ItemProvider } from '../ItemProvider';
+import type { ItemProvider } from '../options';
 import type { MovieDto } from './movieDto';
 import { toItem } from './toItem';
 
