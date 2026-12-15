@@ -16,7 +16,3 @@ export interface SessionProgress {
   estimated: number;
 }
 
-export interface PoolDraft {
-  title: string;
-  items: Option[];
-}

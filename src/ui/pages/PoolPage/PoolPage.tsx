@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router';
 
 import { useItemSearch } from '@/app/hooks/useItemSearch';
 import { MAX_POOL, MIN_POOL, usePool } from '@/app/hooks/usePool';
-import type { PoolDraft } from '@/domain/types';
+import type { Pool } from '@/entities/pool';
 import { OptionRow, type Option } from '@/entities/option';
 import { Button } from '@/shared/ui/Button';
 import { ScreenHeader } from '@/shared/ui/ScreenHeader';
@@ -12,7 +12,7 @@ import { TextField } from '@/shared/ui/TextField';
 import styles from './PoolPage.module.scss';
 
 interface Props {
-  onStart: (draft: PoolDraft) => void;
+  onStart: (draft: Pool) => void;
   heading?: string;
   titleLabel?: string;
   titlePlaceholder?: string;
@@ -60,7 +60,7 @@ export function PoolPage({
   }
 
   function handleStart() {
-    onStart({ items: pool.items, title: title.trim() || defaultTitle });
+    onStart({ options: pool.items, title: title.trim() || defaultTitle });
   }
 
   return (

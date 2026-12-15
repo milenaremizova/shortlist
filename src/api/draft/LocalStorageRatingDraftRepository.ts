@@ -4,6 +4,12 @@ import type { Option } from '@/entities/option';
 
 import type { RatingDraft, RatingDraftRepository } from './RatingDraftRepository';
 
+interface StoredDraft {
+  title: string;
+  items: Option[];
+  ranking: Ranking | null;
+}
+
 const KEY = 'shortlist:rating-draft:v1';
 
 type KeyValueStorage = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
@@ -19,7 +25,8 @@ export class LocalStorageRatingDraftRepository implements RatingDraftRepository 
     try {
       const raw = this.storage?.getItem(KEY);
       const parsed: unknown = raw ? JSON.parse(raw) : null;
-      return isRatingDraft(parsed) ? parsed : null;
+      if (!isStoredDraft(parsed)) return null;
+      return { title: parsed.title, options: parsed.items, ranking: parsed.ranking };
     } catch {
       return null;
     }
@@ -27,7 +34,12 @@ export class LocalStorageRatingDraftRepository implements RatingDraftRepository 
 
   save(draft: RatingDraft): void {
     try {
-      this.storage?.setItem(KEY, JSON.stringify(draft));
+      const stored: StoredDraft = {
+        title: draft.title,
+        items: draft.options,
+        ranking: draft.ranking,
+      };
+      this.storage?.setItem(KEY, JSON.stringify(stored));
     } catch {
       // приватный режим или переполнение: без черновика
     }
@@ -58,7 +70,7 @@ function isRanking(value: unknown): value is Ranking {
   return isRecord(value) && isItemList(value.places) && typeof value.isFinal === 'boolean';
 }
 
-function isRatingDraft(value: unknown): value is RatingDraft {
+function isStoredDraft(value: unknown): value is StoredDraft {
   return (
     isRecord(value) &&
     typeof value.title === 'string' &&
