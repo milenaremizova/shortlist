@@ -1,4 +1,4 @@
-import type { Option } from '@/entities/option';
+import type { Option } from '@/entities/option/@x/history';
 
 export type HistoryMode = 'rating' | 'evening' | 'duel';
 

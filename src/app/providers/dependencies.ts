@@ -1,7 +1,7 @@
 import { createContext, useContext } from 'react';
 
 import type { RatingDraftRepository } from '@/api/draft/RatingDraftRepository';
-import type { HistoryRepository } from '@/api/history/HistoryRepository';
+import type { HistoryRepository } from '@/api/history/history';
 import type { ItemProvider } from '@/api/options';
 import type { ItemCategory } from '@/entities/option';
 

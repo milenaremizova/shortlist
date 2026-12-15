@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-import type { HistoryEntry } from '@/api/history/HistoryRepository';
+import type { HistoryEntry } from '@/entities/history';
 import { useDependencies } from '@/app/providers/dependencies';
 
 export type HistoryStatus = 'loading' | 'ready' | 'error';
@@ -11,7 +11,7 @@ export function useHistory() {
   const [status, setStatus] = useState<HistoryStatus>('loading');
 
   useEffect(() => {
-    let cancelled = false;
+  let cancelled = false;
     history
       .list()
       .then((list) => {

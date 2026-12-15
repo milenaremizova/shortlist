@@ -1,4 +1,4 @@
-import type { HistoryEntry, HistoryMode } from '@/api/history/HistoryRepository';
+import type { HistoryEntry, HistoryMode } from '../model/types';
 
 export const MODE_LABEL: Record<HistoryMode, string> = {
   rating: 'Свой рейтинг',

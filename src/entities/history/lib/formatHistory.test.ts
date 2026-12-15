@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { HistoryEntry } from '@/api/history/HistoryRepository';
+import type { HistoryEntry } from '@/entities/history';
 import { makeItem } from '@/domain/testing';
 
 import { groupByMonth, itemLabels, summary } from './formatHistory';

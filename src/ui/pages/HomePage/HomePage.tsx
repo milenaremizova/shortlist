@@ -9,7 +9,7 @@ import eveningIcon from '@/ui/assets/icons/evening-icon.svg';
 import ratingIcon from '@/ui/assets/icons/rating-icon.svg';
 import starIcon from '@/ui/assets/icons/start-icon.svg';
 import { BottomNav } from '@/ui/components/BottomNav/BottomNav';
-import { summary } from '@/ui/history/formatHistory';
+import { summary } from '@/entities/history';
 
 import styles from './HomePage.module.scss';
 
