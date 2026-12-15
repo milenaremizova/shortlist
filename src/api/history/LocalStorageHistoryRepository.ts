@@ -1,7 +1,7 @@
 import { safeLocalStorage } from '@/api/storage';
 
 import type { HistoryEntry } from '@/entities/history';
-import type { HistoryRepository } from './HistoryRepository';
+import type { HistoryRepository } from '@/entities/history/model/types';
 
 const KEY = 'shortlist:history:v1';
 

@@ -11,7 +11,7 @@ export function useHistory() {
   const [status, setStatus] = useState<HistoryStatus>('loading');
 
   useEffect(() => {
-    let cancelled = false;
+  let cancelled = false;
     history
       .list()
       .then((list) => {

@@ -1,19 +1,13 @@
 import { Link } from 'react-router';
 
 import { useHistory } from '@/app/hooks/useHistory';
-import { Separator } from '@/shared/ui/Separator';
+import { groupByMonth, HistoryEntryCard } from '@/entities/history';
 import { Tapochka } from '@/shared/ui/Tapochka';
 import { BottomNav } from '@/ui/components/BottomNav/BottomNav';
-import {
-  dayParts,
-  groupByMonth,
-  itemLabels,
-  MODE_LABEL,
-  summary,
-} from '@/entities/history';
 
 import { DeleteEntryButton } from './DeleteEntryButton';
 import styles from './HistoryPage.module.scss';
+
 
 export function HistoryPage() {
   const { entries, status, removeEntry } = useHistory();
@@ -43,54 +37,18 @@ export function HistoryPage() {
           <section key={group.key} className={styles.month}>
             <h2 className={styles.monthTitle}>{group.label}</h2>
             <ul className={styles.list}>
-              {group.entries.map((entry) => {
-                const date = dayParts(entry.createdAt);
-                const labels = itemLabels(entry);
-                const List = labels ? 'ul' : 'ol';
-                return (
-                  <li key={entry.id}>
-                    <details className={styles.entry}>
-                      <summary className={styles.summary}>
-                        <span className={styles.date}>
-                          <span className={styles.day}>{date.day}</span>
-                          <span className={styles.dayMonth}>{date.month}</span>
-                        </span>
-                        <span className={styles.text}>
-                          <span className={styles.entryTitle}>{entry.title}</span>
-                          <span className={styles.meta}>
-                            {MODE_LABEL[entry.mode]}
-                            <Separator />
-                            {summary(entry)}
-                          </span>
-                        </span>
-                        <span className={styles.chevron} aria-hidden="true" />
-                      </summary>
-
-                      <List
-                        className={[styles.places, labels && styles.labeled]
-                          .filter(Boolean)
-                          .join(' ')}
-                      >
-                        {entry.items.map((item, index) => (
-                          <li key={item.id} className={styles.place}>
-                            {labels && <span className={styles.placeLabel}>{labels[index]}</span>}
-                            <span className={styles.placeTitle}>{item.title}</span>
-                            {item.meta && <span className={styles.placeMeta}>{item.meta}</span>}
-                          </li>
-                        ))}
-                        <div className={styles.actions}>
-                          <DeleteEntryButton onDelete={() => removeEntry(entry.id)} />
-                        </div>
-                      </List>
-                    </details>
-                  </li>
-                );
-              })}
+              {group.entries.map((entry) => (
+                <li key={entry.id}>
+                  <HistoryEntryCard
+                    entry={entry}
+                    actions={<DeleteEntryButton onDelete={() => removeEntry(entry.id)} />}
+                  />
+                </li>
+              ))}
             </ul>
           </section>
         ))}
-
       <BottomNav />
-    </main>
+    </main >
   );
 }

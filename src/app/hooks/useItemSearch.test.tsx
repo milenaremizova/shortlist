@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ApiError } from '@/api/ApiError';
 import type { RatingDraftRepository } from '@/api/draft/RatingDraftRepository';
-import type { HistoryRepository } from '@/api/history/HistoryRepository';
+import type { HistoryRepository } from '@/api/history/history';
 import type { ItemProvider } from '@/api/options';
 import { makeItem } from '@/domain/testing';
 import type { Option } from '@/entities/option';
@@ -23,7 +23,7 @@ function renderSearch(search: ItemProvider['search']) {
 
   const wrapper = ({ children }: { children: ReactNode }) => (
     <DependenciesProvider value={deps}>{children}</DependenciesProvider>
-  );
+);
 
   return renderHook(() => useItemSearch('film'), { wrapper });
 }
