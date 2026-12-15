@@ -1,6 +1,7 @@
 import type { ChoiceSession } from './ChoiceSession';
 import type { RankingStrategy, StrategyFactory } from './RankingStrategy';
-import type { Comparison, Pair, Ranking, SessionProgress } from './types';
+import type { Comparison, Ranking, SessionProgress } from './types';
+import type { Pair } from '@/entities/option';
 
 /**
  * Facade: прячет стратегию и журнал сравнений за простым API.

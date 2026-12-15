@@ -2,7 +2,8 @@ import { useCallback, useState } from 'react';
 
 import type { ChoiceSession } from '@/domain/ChoiceSession';
 import { createRatingSession } from '@/domain/factories';
-import type { Item, Pair, Ranking, SessionProgress } from '@/domain/types';
+import type { Ranking, SessionProgress } from '@/domain/types';
+import type { Option, Pair } from '@/entities/option';
 
 /** Снимок сессии для рендера: React перерисовывает экран, когда меняется снимок. */
 export interface SessionSnapshot {
@@ -49,6 +50,6 @@ export function useChoiceSession(create: () => ChoiceSession) {
 }
 
 /** «Свой рейтинг»: пул перемешивается один раз при создании сессии. */
-export function useRatingSession(pool: readonly Item[]) {
+export function useRatingSession(pool: readonly Option[]) {
   return useChoiceSession(() => createRatingSession(pool));
 }

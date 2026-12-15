@@ -5,7 +5,7 @@ import { rollForFirstTurn, type DiceRoll, type RandomFn } from './duel/dice';
 import { coin, DuelSession, type CoinFn } from './duel/DuelSession';
 import { RankingSession } from './RankingSession';
 import { MergeSortStrategy } from './strategies/MergeSortStrategy';
-import type { Item } from './types';
+import type { Option } from '@/entities/option';
 
 /**
  * Единственное место, где собираются конкретные сессии.
@@ -14,7 +14,7 @@ import type { Item } from './types';
 
 /** свой рейтинг. Пул перемешивается один раз здесь, поэтому отмена хода не меняет порядок пар. */
 export function createRatingSession(
-  pool: readonly Item[],
+  pool: readonly Option[],
   shuffleFn: ShuffleFn = shuffle,
 ): ChoiceSession {
   const ordered = shuffleFn(pool);
@@ -34,7 +34,7 @@ export interface DuelDeps {
   flip?: CoinFn;
 }
 
-export function createDuelSession(pool: readonly Item[], deps: DuelDeps = {}): DuelSetup {
+export function createDuelSession(pool: readonly Option[], deps: DuelDeps = {}): DuelSetup {
   const { shuffleFn = shuffle, random = Math.random, flip = coin } = deps;
   const roll = rollForFirstTurn(random);
   const session = new DuelSession(shuffleFn(pool), roll.starter, flip);

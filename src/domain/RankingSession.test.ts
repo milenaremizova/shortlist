@@ -4,7 +4,8 @@ import { RankingSession } from './RankingSession';
 import type { RankingStrategy } from './RankingStrategy';
 import { MergeSortStrategy } from './strategies/MergeSortStrategy';
 import { makeItem } from './testing';
-import type { Pair, Ranking } from './types';
+import type { Ranking } from './types';
+import type { Pair } from '@/entities/option';
 
 /** Фейковая стратегия: просто отдаёт пары по списку. Проверяем сессию, а не алгоритм. */
 class FakeStrategy implements RankingStrategy {

@@ -2,8 +2,8 @@ import { createContext, useContext } from 'react';
 
 import type { RatingDraftRepository } from '@/api/draft/RatingDraftRepository';
 import type { HistoryRepository } from '@/api/history/HistoryRepository';
-import type { ItemProvider } from '@/api/ItemProvider';
-import type { ItemCategory } from '@/domain/types';
+import type { ItemProvider } from '@/api/options';
+import type { ItemCategory } from '@/entities/option';
 
 export interface Dependencies {
   history: HistoryRepository;

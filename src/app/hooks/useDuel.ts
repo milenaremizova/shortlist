@@ -2,7 +2,7 @@ import { useCallback, useState } from 'react';
 
 import type { DuelResult, DuelSession, DuelTurn } from '@/domain/duel/DuelSession';
 import { createDuelSession, type DuelSetup } from '@/domain/factories';
-import type { Item } from '@/domain/types';
+import type { Option } from '@/entities/option';
 
 export interface DuelSnapshot {
   turn: DuelTurn | null;
@@ -22,14 +22,14 @@ function snapshot(session: DuelSession, handoff: boolean): DuelSnapshot {
   };
 }
 
-export type CreateDuel = (pool: readonly Item[]) => DuelSetup;
+export type CreateDuel = (pool: readonly Option[]) => DuelSetup;
 
 export function useDuel(create: CreateDuel = createDuelSession) {
   const [setup, setSetup] = useState<DuelSetup | null>(null);
   const [state, setState] = useState<DuelSnapshot>(EMPTY);
 
   const start = useCallback(
-    (pool: readonly Item[]) => {
+    (pool: readonly Option[]) => {
       const duel = create(pool);
       setSetup(duel);
       setState(snapshot(duel.session, false));

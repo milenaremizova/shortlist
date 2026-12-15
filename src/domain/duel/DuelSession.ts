@@ -1,4 +1,4 @@
-import type { Item, Pair } from '../types';
+import type { Option, Pair } from '@/entities/option';
 import { otherPlayer, type PlayerId } from './dice';
 
 /** Монетка: true — выбор соперника слева, false — справа. */
@@ -8,7 +8,7 @@ export const coin: CoinFn = () => Math.random() < 0.5;
 
 /** Чем закончилась дуэль: совпали или варианты кончились. */
 export type DuelResult =
-  { kind: 'match'; item: Item } | { kind: 'noMatch'; favorites: Record<PlayerId, Item> };
+  { kind: 'match'; item: Option } | { kind: 'noMatch'; favorites: Record<PlayerId, Option> };
 
 /** Чей сейчас ход и какую пару ему показать. */
 export interface DuelTurn {
@@ -24,19 +24,19 @@ export interface DuelTurn {
  */
 export class DuelSession {
   /** Варианты, которые ещё не показывали. Берём с начала через shift(). */
-  private readonly queue: Item[];
+  private readonly queue: Option[];
   private readonly flip: CoinFn;
   /** Последний выбор каждого игрока: из них получаются фавориты, если не совпали. */
-  private readonly lastPicks: Partial<Record<PlayerId, Item>> = {};
+  private readonly lastPicks: Partial<Record<PlayerId, Option>> = {};
 
   /** Последний выбор: его увидит следующий игрок. На первом ходе кандидата ещё нет. */
-  private candidate: Item | null = null;
+  private candidate: Option | null = null;
   private player: PlayerId;
   private turn: DuelTurn | null;
   private outcome: DuelResult | null = null;
   private turns = 0;
 
-  constructor(pool: readonly Item[], starter: PlayerId, flip: CoinFn = coin) {
+  constructor(pool: readonly Option[], starter: PlayerId, flip: CoinFn = coin) {
     if (pool.length < 3) throw new Error('Для дуэли нужно минимум три варианта');
 
     this.queue = [...pool];
@@ -66,7 +66,7 @@ export class DuelSession {
 
     const turn = this.turn;
     const { left, right } = turn.pair;
-    let picked: Item;
+    let picked: Option;
 
     if (itemId === left.id) {
       picked = left;
@@ -98,8 +98,8 @@ export class DuelSession {
 
   /** Собирает следующий ход или возвращает null, если новых вариантов не осталось. */
   private nextTurn(): DuelTurn | null {
-    let first: Item;
-    let second: Item;
+    let first: Option;
+    let second: Option;
 
     if (this.candidate === null) {
       first = this.queue.shift()!;

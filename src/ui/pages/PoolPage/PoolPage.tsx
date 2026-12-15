@@ -3,7 +3,8 @@ import { useNavigate } from 'react-router';
 
 import { useItemSearch } from '@/app/hooks/useItemSearch';
 import { MAX_POOL, MIN_POOL, usePool } from '@/app/hooks/usePool';
-import type { Item, PoolDraft } from '@/domain/types';
+import type { PoolDraft } from '@/domain/types';
+import { OptionRow, type Option } from '@/entities/option';
 import { Button } from '@/shared/ui/Button';
 import { ScreenHeader } from '@/shared/ui/ScreenHeader';
 import { TextField } from '@/shared/ui/TextField';
@@ -53,7 +54,7 @@ export function PoolPage({
   const pool = usePool();
   const search = useItemSearch('film');
 
-  function handlePick(item: Item) {
+  function handlePick(item: Option) {
     pool.add(item);
     search.setQuery('');
   }
@@ -81,15 +82,19 @@ export function PoolPage({
           <ul className={styles.pool}>
             {pool.items.map((item) => (
               <li key={item.id} className={styles.poolItem}>
-                <span className={styles.poolTitle}>{item.title}</span>
-                <button
-                  type="button"
-                  className={styles.remove}
-                  aria-label={`Убрать ${item.title}`}
-                  onClick={() => pool.remove(item.id)}
-                >
-                  ×
-                </button>
+                <OptionRow
+                  option={item}
+                  action={
+                    <button
+                      type="button"
+                      className={styles.remove}
+                      aria-label={`Убрать ${item.title}`}
+                      onClick={() => pool.remove(item.id)}
+                    >
+                      ×
+                    </button>
+                  }
+                />
               </li>
             ))}
           </ul>
@@ -126,18 +131,7 @@ export function PoolPage({
                   disabled={pool.items.some((x) => x.id === item.id)}
                   className={styles.suggestion}
                 >
-                  {item.imageUrl && (
-                    <img
-                      className={styles.poster}
-                      src={item.imageUrl}
-                      alt=""
-                      width={40}
-                      height={60}
-                      loading="lazy"
-                    />
-                  )}
-                  <span className={styles.suggestionTitle}>{item.title}</span>
-                  <span className={styles.suggestionMeta}>{item.meta}</span>
+                  <OptionRow option={item} detailed />
                 </button>
               </li>
             ))}

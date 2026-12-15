@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import { getInitial, type User } from '@/entities/user';
-import type { Item } from '@/domain/types';
+import type { Option } from '@/entities/option';
 import { Avatar } from '@/shared/ui/Avatar';
 import { Button } from '@/shared/ui/Button';
 import { Card } from '@/shared/ui/Card';
@@ -15,7 +15,7 @@ import styles from './DuelHandoffPage.module.scss';
 interface Props {
   next: User;
   turnNumber: number;
-  pick?: Item;
+  pick?: Option;
   onReady?: () => void;
   onExit: () => void;
 }

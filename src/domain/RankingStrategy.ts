@@ -1,5 +1,6 @@
 // import type — берём только форму данных, при сборке импорт исчезает (verbatimModuleSyntax)
-import type { Comparison, Pair, Ranking } from './types';
+import type { Comparison, Ranking } from './types';
+import type { Pair } from '@/entities/option';
 
 /**
  * Strategy: алгоритм, который решает, какую пару показать следующей и как собрать итог.

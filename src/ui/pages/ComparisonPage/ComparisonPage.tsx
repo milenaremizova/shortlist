@@ -1,14 +1,14 @@
 import { useEffect } from 'react';
 
 import { useRatingSession } from '@/app/hooks/useChoiceSession';
-import type { Item, Ranking } from '@/domain/types';
+import type { Ranking } from '@/domain/types';
 import { VersusLayout } from '@/shared/ui/VersusLayout';
-import { ItemCard } from '@/ui/components/ItemCard/ItemCard';
+import { OptionCard, type Option } from '@/entities/option';
 
 import styles from './ComparisonPage.module.scss';
 
 interface Props {
-  items: Item[];
+  items: Option[];
   onDone: (ranking: Ranking) => void;
   onExit: () => void;
 }
@@ -43,9 +43,9 @@ export function ComparisonPage({ items, onDone, onExit }: Props) {
         <VersusLayout
           className={styles.pair}
           direction="column"
-          start={<ItemCard item={pair.left} onClick={() => choose(pair.left.id)} />}
+          start={<OptionCard option={pair.left} onClick={() => choose(pair.left.id)} />}
           separator={<span className={styles.or}>или</span>}
-          end={<ItemCard item={pair.right} onClick={() => choose(pair.right.id)} />}
+          end={<OptionCard option={pair.right} onClick={() => choose(pair.right.id)} />}
         />
       )}
       <footer className={styles.footer}>

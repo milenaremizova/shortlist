@@ -1,4 +1,4 @@
-import type { Item } from '@/domain/types';
+import type { Option } from '@/entities/option';
 
 export type HistoryMode = 'rating' | 'evening' | 'duel';
 
@@ -7,7 +7,7 @@ export interface HistoryEntry {
   mode: HistoryMode;
   createdAt: string;
   title: string;
-  items: Item[];
+  items: Option[];
 }
 
 export interface HistoryRepository {

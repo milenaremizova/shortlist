@@ -1,7 +1,7 @@
-import type { Item, ItemCategory } from '@/domain/types';
+import type { Option, ItemCategory } from '@/entities/option';
 
 import { ApiError } from '../ApiError';
-import type { ItemProvider } from '../ItemProvider';
+import type { ItemProvider } from '../options';
 import type { MovieDto } from './movieDto';
 import { toItem } from './toItem';
 
@@ -15,7 +15,7 @@ export class MovieProvider implements ItemProvider {
     this.fetchFn = fetchFn;
   }
 
-  async search(query: string, signal?: AbortSignal): Promise<Item[]> {
+  async search(query: string, signal?: AbortSignal): Promise<Option[]> {
     const q = query.trim();
     if (q === '') return [];
 

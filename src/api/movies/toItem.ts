@@ -1,4 +1,4 @@
-import type { Item } from '@/domain/types';
+import type { Option } from '@/entities/option';
 
 import type { MovieDto } from './movieDto';
 
@@ -16,7 +16,7 @@ export function capitalize(text: string): string {
   return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
-export function toItem(dto: MovieDto): Item {
+export function toItem(dto: MovieDto): Option {
   const filmDuration = dto.durationMin !== null ? formatDuration(dto.durationMin) : null;
 
   const metaParts = [dto.year, filmDuration].filter((part) => part !== null);
