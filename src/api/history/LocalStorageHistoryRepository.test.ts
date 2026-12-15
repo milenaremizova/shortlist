@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { HistoryEntry } from './HistoryRepository';
+import type { HistoryEntry } from '@/entities/history';
 import { LocalStorageHistoryRepository } from './LocalStorageHistoryRepository';
 
 /** Хранилище в памяти вместо localStorage. */

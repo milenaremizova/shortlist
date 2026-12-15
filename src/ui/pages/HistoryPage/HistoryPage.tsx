@@ -10,7 +10,7 @@ import {
   itemLabels,
   MODE_LABEL,
   summary,
-} from '@/ui/history/formatHistory';
+} from '@/entities/history';
 
 import { DeleteEntryButton } from './DeleteEntryButton';
 import styles from './HistoryPage.module.scss';

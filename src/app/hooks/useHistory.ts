@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-import type { HistoryEntry } from '@/api/history/HistoryRepository';
+import type { HistoryEntry } from '@/entities/history';
 import { useDependencies } from '@/app/providers/dependencies';
 
 export type HistoryStatus = 'loading' | 'ready' | 'error';

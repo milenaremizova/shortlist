@@ -1,14 +1,4 @@
-import type { Option } from '@/entities/option';
-
-export type HistoryMode = 'rating' | 'evening' | 'duel';
-
-export interface HistoryEntry {
-  id: string;
-  mode: HistoryMode;
-  createdAt: string;
-  title: string;
-  items: Option[];
-}
+import type { HistoryEntry } from '@/entities/history';
 
 export interface HistoryRepository {
   list(): Promise<HistoryEntry[]>;
