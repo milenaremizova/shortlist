@@ -3,11 +3,11 @@ import { createContext, useContext } from 'react';
 import type { RatingDraftRepository } from '@/api/draft/RatingDraftRepository';
 import type { HistoryRepository } from '@/api/history/history';
 import type { ItemProvider } from '@/api/options';
-import type { ItemCategory } from '@/entities/option';
+import type { CategoryId } from '@/entities/category';
 
 export interface Dependencies {
   history: HistoryRepository;
-  providers: Partial<Record<ItemCategory, ItemProvider>>;
+  providers: Partial<Record<CategoryId, ItemProvider>>;
 }
 
 export const DependenciesContext = createContext<Dependencies | null>(null);
@@ -23,5 +23,5 @@ export function useDependencies(): Dependencies {
 export interface Dependencies {
   history: HistoryRepository;
   drafts: RatingDraftRepository;
-  providers: Partial<Record<ItemCategory, ItemProvider>>;
+  providers: Partial<Record<CategoryId, ItemProvider>>;
 }

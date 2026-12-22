@@ -9,6 +9,7 @@ export const CATEGORIES: Category[] = [
 export function getCategory(id: CategoryId): Category {
   const findCategory = CATEGORIES.find((category) => category.id === id);
 
-  if (findCategory === undefined) throw new Error('Вернуло undefined');
+  if (findCategory === undefined) throw new Error(`Категория ${id} не найдена`);
   return findCategory;
 }
+

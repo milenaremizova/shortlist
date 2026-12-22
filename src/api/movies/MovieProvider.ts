@@ -1,4 +1,5 @@
-import type { Option, ItemCategory } from '@/entities/option';
+import type { Option } from '@/entities/option';
+import type { CategoryId } from '@/entities/category';
 
 import { ApiError } from '../ApiError';
 import type { ItemProvider } from '../options';
@@ -6,7 +7,7 @@ import type { MovieDto } from './movieDto';
 import { toItem } from './toItem';
 
 export class MovieProvider implements ItemProvider {
-  readonly category: ItemCategory = 'film';
+  readonly category: CategoryId = 'film';
   private readonly baseUrl: string;
   private readonly fetchFn: typeof fetch;
 
