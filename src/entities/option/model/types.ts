@@ -1,9 +1,9 @@
-export type ItemCategory = 'film' | 'food' | 'drink' | 'custom';
+import type { CategoryId } from '@/entities/category/@x/option';
 
 export interface Option {
   id: string;
   title: string;
-  category: ItemCategory;
+  category: CategoryId;
   tag?: string;
   description?: string;
   meta?: string;

@@ -1,4 +1,5 @@
-import type { Option, ItemCategory } from '@/entities/option';
+import type { Option } from '@/entities/option';
+import type { CategoryId } from '@/entities/category';
 
 /**
  * Откуда берутся варианты. У каждой категории своя реализация:
@@ -6,7 +7,7 @@ import type { Option, ItemCategory } from '@/entities/option';
  * Хуки получают провайдер через DependenciesContext, поэтому в тестах его легко подменить.
  */
 export interface ItemProvider {
-  readonly category: ItemCategory;
+  readonly category: CategoryId;
   search(query: string, signal?: AbortSignal): Promise<Option[]>;
 }
 

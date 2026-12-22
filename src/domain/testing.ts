@@ -1,5 +1,6 @@
-import type { Option, ItemCategory } from '@/entities/option';
+import type { CategoryId } from '@/entities/category';
+import type { Option } from '@/entities/option';
 
-export function makeItem(id: string, category: ItemCategory = 'film'): Option {
+export function makeItem(id: string, category: CategoryId = 'film'): Option {
   return { id, title: id, category, imageUrl: null };
 }

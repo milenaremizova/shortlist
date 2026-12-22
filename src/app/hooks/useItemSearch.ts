@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 
 import { ApiError } from '@/api/ApiError';
-import type { Option, ItemCategory } from '@/entities/option';
+import type { Option } from '@/entities/option';
+import type { CategoryId } from '@/entities/category';
 
 import { useDependencies } from '../providers/dependencies';
 
@@ -9,7 +10,7 @@ const DEBOUNCE_MS = 300;
 
 export type SearchStatus = 'idle' | 'loading' | 'done' | 'error';
 
-export function useItemSearch(category: ItemCategory) {
+export function useItemSearch(category: CategoryId) {
   const provider = useDependencies().providers[category];
 
   const [query, setQuery] = useState('');
@@ -17,7 +18,7 @@ export function useItemSearch(category: ItemCategory) {
   const [status, setStatus] = useState<SearchStatus>('idle');
   const [error, setError] = useState<string | null>(null);
 
-  useEffect(() => {
+useEffect(() => {
     const q = query.trim();
     if (!provider || q === '') return;
 

@@ -3,6 +3,7 @@ import { Card } from '@/shared/ui/Card';
 import { ScreenHeader } from '@/shared/ui/ScreenHeader';
 import { Tapochka } from '@/shared/ui/Tapochka';
 import { NumberedList } from '@/shared/ui/NumberedList';
+import { CATEGORIES } from '@/entities/category';
 
 import styles from './DuelInvitePage.module.scss';
 
@@ -13,12 +14,6 @@ interface Props {
   onJoin: () => void;
   onBack: () => void;
 }
-
-const CATEGORIES = [
-  { id: 'film', label: 'Фильм', available: true },
-  { id: 'food', label: 'Еда', available: false },
-  { id: 'drink', label: 'Напитки', available: false },
-];
 
 export function DuelInvitePage({ roomCode, onPlayHere, onInvite, onJoin, onBack }: Props) {
   const online = roomCode !== null;
@@ -51,7 +46,7 @@ export function DuelInvitePage({ roomCode, onPlayHere, onInvite, onJoin, onBack 
                 .join(' ')}
               aria-disabled={!category.available}
             >
-              {category.label}
+              {category.title}
               {!category.available && <span className={styles.soon}>скоро</span>}
             </span>
           ))}
